@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Floating balloons background */
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  50% { opacity: 0.9; }
+  100% { transform: translateY(-120vh) translateX(20px) scale(1.05); opacity: 0; }
+}
+
+.animate-float {
+  animation: floatUp var(--dur,12s) linear infinite;
+}
+
+/* Wheel styles */
+.wheel {
+  transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.pointer-triangle {
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 22px solid #111827; /* gray-900 */
+}
+
+/* Balloon UI for picking prize */
+.balloon {
+  position: relative;
+  width: 80px;
+  height: 100px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.85), rgba(255,255,255,0.2) 40%), var(--bg,#fda4af);
+  box-shadow: inset -12px -18px 28px rgba(0,0,0,0.08);
+  display: flex; align-items: center; justify-content: center;
+  color: #111827; font-weight: 700;
+  user-select: none; cursor: pointer;
+  transition: transform .15s ease, filter .15s ease, opacity .25s ease;
+}
+.balloon::after{
+  content: "";
+  position: absolute; bottom: -8px; left: calc(50% - 6px);
+  width: 12px; height: 12px; background: var(--bg,#fda4af);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+.balloon.pop {
+  transform: scale(0.1);
+  opacity: 0;
+  filter: blur(2px);
+}
+
+/* Modal basic */
+.modal-backdrop { background: rgba(17,24,39,0.55); }
+
+/* Wheel labels placement helpers */
+.wheel-label {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform-origin: center;
+  font-size: 11px; font-weight: 700; color: #111827;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* Celebration: confetti */
+@keyframes confettiFall {
+  0% { transform: translate3d(0,-10vh,0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(0,110vh,0) rotate(720deg); opacity: 1; }
+}
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.confetti-piece {
+  position: absolute; top: -10vh;
+  width: var(--size,8px); height: var(--size,8px);
+  background: var(--color,#fcd34d);
+  left: var(--left,50%);
+  transform: translate3d(0,0,0) rotate(var(--rot,0deg));
+  animation: confettiFall var(--dur,2800ms) linear var(--delay,0ms) forwards;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset;
+  border-radius: 2px;
+}
+
+/* Prize hero text */
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes prizePop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.prize-hero {
+  font-size: clamp(36px, 9vw, 88px);
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #f5d142, #d4af37, #f9e27d, #b88914);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  animation: shine 2800ms ease-in-out infinite, prizePop 500ms ease-out both;
+}
+
+/* Floating gold text for name overlay */
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+.float-gold { animation: floatY 2600ms ease-in-out infinite; }
+
+/* =============================
+   Premium Spin Button styles
+   ============================= */
+@keyframes spin360 { to { transform: rotate(360deg); } }
+@keyframes sheenSweep { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+
+.spin-btn {
+  --gold-1: #fff6db;
+  --gold-2: #f5d142;
+  --gold-3: #d4af37;
+  --gold-4: #b88914;
+  --shadow: rgba(17,24,39,0.18);
+  --shadow-strong: rgba(17,24,39,0.28);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(12px, 2.2vw, 16px) clamp(22px, 4vw, 32px);
+  border-radius: 16px;
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 900;
+  letter-spacing: .2px;
+  color: #1f2937; /* gray-800 */
+  background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 24%, var(--gold-3) 60%, var(--gold-4) 100%);
+  box-shadow:
+    0 2px 0 0 rgba(255,255,255,0.5) inset,
+    0 1px 0 0 rgba(255,255,255,0.3) inset,
+    0 10px 18px -8px var(--shadow),
+    0 22px 32px -12px var(--shadow);
+  border: 1px solid rgba(255,255,255,0.55);
+  transition: transform .16s ease, box-shadow .2s ease, filter .2s ease, background-position .3s ease;
+}
+.spin-btn .label { text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+.spin-btn .btn-content { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; }
+
+/* Moving sheen on hover */
+.spin-btn .btn-shine {
+  position: absolute; inset: -1px;
+  pointer-events: none;
+  border-radius: 16px;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.55) 8%, rgba(255,255,255,0.2) 12%, transparent 20%) no-repeat;
+  background-size: 200% 100%;
+  transform: translateX(-120%);
+  opacity: 0;
+  z-index: 1;
+}
+.spin-btn:hover .btn-shine,
+.spin-btn:focus-visible .btn-shine { opacity: 1; animation: sheenSweep 900ms ease-out; }
+
+.spin-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow:
+  0 2px 0 0 rgba(255,255,255,0.6) inset,
+  0 1px 0 0 rgba(255,255,255,0.35) inset,
+  0 14px 22px -10px var(--shadow-strong),
+  0 28px 40px -14px var(--shadow-strong);
+}
+.spin-btn:active:not(:disabled) { transform: translateY(0); }
+
+.spin-btn:disabled { cursor: not-allowed; opacity: .8; filter: saturate(.95); }
+.spin-btn.is-busy { cursor: wait; }
+
+/* Focus ring */
+.spin-btn:focus-visible { outline: none; box-shadow:
+  0 0 0 3px rgba(253, 230, 138, 0.85), /* amber-200 */
+  0 18px 24px -12px rgba(184, 137, 20, .35);
+}
+
+/* Spinner icon */
+.spinner { flex: 0 0 auto; color: #1f2937; opacity: .9; transform-origin: 50% 50%; transition: transform .35s ease; }
+.spinner circle { stroke: currentColor; stroke-linecap: round; stroke-dasharray: 56; stroke-dashoffset: 36; }
+
+/* subtle hover wiggle */
+.spin-btn:hover .spinner { transform: rotate(90deg); }
+
+/* continuous spin when busy */
+.spinner.on { animation: spin360 .9s linear infinite; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .spin-btn, .spinner { transition: none !important; }
+  .spinner.on { animation-duration: 1.6s; }
+}
